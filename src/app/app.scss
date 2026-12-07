@@ -1,0 +1,24 @@
+.catalog {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+}
+
+.catalog img {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 50%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .catalog {
+    flex-direction: column;
+  }
+
+  .catalog img {
+    max-width: 100%;
+  }
+}
