@@ -32,7 +32,13 @@ jobs:
       # מאפשר ניתוב (routing) של אנגולר בכניסה ישירה לכתובת פנימית
       - name: SPA fallback
         run: cp dist/emuna-bitahon/browser/index.html dist/emuna-bitahon/browser/404.html
-
+      
+      - name: Stamp version
+        run: |
+          VERSION="1.0.${{ github.run_number }}"
+          echo "Version: $VERSION"
+          find . -name "*.html" -not -path "./.git/*" -exec sed -i "s/__VERSION__/$VERSION/g" {} +
+          
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
